@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Technova — Tienda Electrónica</title>
+  <meta name="description" content="Technova - Catálogo y carrito demo de productos electrónicos." />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">TN</div>
+      <div class="brand-text">
+        <h1>Technova</h1>
+        <p class="tagline">Lo último en gadgets — catálogo y tienda demo</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="search">
+        <input id="searchInput" placeholder="Buscar producto..." />
+      </div>
+      <button id="openCart" class="btn primary">Carrito <span id="cartCount" class="badge" aria-hidden="true">0</span></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <aside class="filters">
+      <h2>Filtros</h2>
+      <div class="category-list" id="categories"></div>
+
+      <h3>Precio</h3>
+      <div class="price-range">
+        <input id="minPrice" type="number" placeholder="Mín" min="0" />
+        <input id="maxPrice" type="number" placeholder="Máx" min="0" />
+      </div>
+      <div class="filter-actions">
+        <button id="applyFilters" class="btn">Aplicar</button>
+        <button id="clearFilters" class="btn secondary">Limpiar</button>
+      </div>
+    </aside>
+
+    <section class="catalog">
+      <div class="catalog-header">
+        <h2>Productos destacados</h2>
+        <div id="resultCount" class="muted"></div>
+      </div>
+      <div id="productGrid" class="grid"></div>
+    </section>
+  </main>
+
+  <!-- Modal producto -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <button id="modalClose" class="close">✕</button>
+      <div class="modal-left">
+        <img id="modalImage" src="img/product1.svg" alt="Imagen producto">
+      </div>
+      <div class="modal-right">
+        <h3 id="modalTitle"></h3>
+        <div id="modalCategory" class="muted"></div>
+        <div class="price" id="modalPrice"></div>
+        <p id="modalDesc" class="muted"></p>
+        <div class="modal-actions">
+          <input id="modalQty" type="number" value="1" min="1" />
+          <button id="addToCartBtn" class="btn primary">Añadir al carrito</button>
+          <button id="buyNowBtn" class="btn secondary">Comprar ahora</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel carrito -->
+  <aside id="cartPanel" class="cart-panel" aria-hidden="true">
+    <h3>Tu carrito</h3>
+    <div id="cartItems"></div>
+    <div id="cartEmpty" class="muted">Tu carrito está vacío.</div>
+    <div id="cartSummary" style="display:none">
+      <div class="total">Total: $<span id="cartTotal">0.00</span></div>
+      <div class="cart-buttons">
+        <button id="checkoutBtn" class="btn primary">Pagar</button>
+        <button id="clearCart" class="btn secondary">Vaciar</button>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    © <span id="year"></span> Technova · Demo de tienda electrónica
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
